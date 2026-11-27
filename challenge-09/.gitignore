@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+*.log
+.DS_Store
+.idea
+android
+ios

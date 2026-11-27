@@ -1,0 +1,35 @@
+/*
+ * Paleta generada con Ionic Color Generator
+ * https://ionicframework.com/docs/theming/color-generator
+ */
+:root {
+  --ion-color-primary: #c8ff2e;
+  --ion-color-primary-rgb: 200, 255, 46;
+  --ion-color-primary-contrast: #0e0e12;
+  --ion-color-primary-contrast-rgb: 14, 14, 18;
+  --ion-color-primary-shade: #b0e028;
+  --ion-color-primary-tint: #ceff43;
+
+  --ion-color-secondary: #ff3d7f;
+  --ion-color-secondary-rgb: 255, 61, 127;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #e0366f;
+  --ion-color-secondary-tint: #ff508c;
+
+  --ion-font-family: 'Space Grotesk', system-ui, sans-serif;
+  --ion-background-color: #0e0e12;
+  --ion-background-color-rgb: 14, 14, 18;
+  --ion-text-color: #f2f2f5;
+  --ion-text-color-rgb: 242, 242, 245;
+  --ion-toolbar-background: #0e0e12;
+  --ion-tab-bar-background: rgba(18, 18, 24, 0.92);
+  --ion-item-background: #17171e;
+
+  /* Tokens propios */
+  --gs-surface: #17171e;
+  --gs-surface-2: #20202a;
+  --gs-line: #2a2a36;
+  --gs-muted: #8b8b9c;
+  --gs-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
