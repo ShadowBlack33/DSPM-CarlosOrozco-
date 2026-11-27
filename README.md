@@ -10,12 +10,14 @@
 ![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?logo=capacitor&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth_·_Firestore-FFCA28?logo=firebase&logoColor=black)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?logo=axios&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white)
 
 </div>
 
 ---
 
-Repositorio del curso **Desarrollo de Software para Plataformas Móviles (DSPM)**. Aquí están los challenges y parciales del semestre, construidos con React, Ionic, Capacitor y backends en la nube (Firebase y Supabase).
+Repositorio del curso **Desarrollo de Software para Plataformas Móviles (DSPM)**. Aquí están los challenges y parciales del semestre, construidos con React, Ionic, Capacitor, backends en la nube (Firebase y Supabase) y APIs externas (GIPHY, OpenCage, OpenStreetMap).
 
 ## Contenido
 
@@ -29,6 +31,8 @@ Repositorio del curso **Desarrollo de Software para Plataformas Móviles (DSPM)*
 | [`challenge-6`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/challenge-6) | [Challenge 06 — Firebase + Realtime + Dexie + Network](#challenge-06--firebase--realtime--dexie--network) | Firestore, Realtime DB, Dexie |
 | [`challenge-7`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/challenge-7) | [Challenge 07 — Sensores con Capacitor](#challenge-07--sensores-con-capacitor) | Capacitor (9 plugins) |
 | [`challenge-8`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/challenge-8) | [Challenge 08 — Supabase](#challenge-08--supabase-auth-crud-realtime-y-storage) | Supabase + Camera |
+| [`challenge-9`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/challenge-9) | [Challenge 09 — Adivina el GIF](#challenge-09--adivina-el-gif) | Ionic + Axios + API de GIPHY |
+| [`challenge-10`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/challenge-10) | [Challenge 10 — Mapas + sensores](#challenge-10--mapas--sensores) | Leaflet + Capacitor + OpenCage |
 | [`parcial-1-carlos-orozco`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/parcial-1-carlos-orozco) | [Parcial 1 — MediClinic](#parcial-1--mediclinic) | PWA React + Ionic React |
 | [`parcial-2-carlos-orozco`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/parcial-2-carlos-orozco) | [Parcial 2 — Misiones](#parcial-2--misiones) | Ionic + Capacitor + Firebase |
 
@@ -42,6 +46,8 @@ Repositorio del curso **Desarrollo de Software para Plataformas Móviles (DSPM)*
 | 🌐 **PWA** | Service Workers, manifest, instalable |
 | 🔥 **Firebase** | Auth, Firestore, Realtime Database |
 | 🟢 **Supabase** | Auth, Postgres con RLS, Realtime, Storage |
+| 🌍 **APIs REST** | GIPHY con Axios (instancias e interceptores), OpenCage y Overpass con `fetch` |
+| 🗺️ **Mapas** | Leaflet + OpenStreetMap, tracking GPS, geocodificación inversa |
 | 💾 **Local** | localStorage y Dexie (IndexedDB) |
 
 ## Cómo abrir un trabajo
@@ -55,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Los proyectos con Firebase o Supabase traen un `.env.example`: cópialo como `.env` y completa las credenciales. Cada rama tiene su propio README con los detalles.
+Los proyectos con Firebase, Supabase o APIs externas traen un `.env.example`: cópialo como `.env` y completa las credenciales. Cada rama tiene su propio README con los detalles.
 
 ---
 
@@ -118,6 +124,26 @@ App de tareas conectada a **Supabase**.
 - Registro y login, CRUD con **Row Level Security**.
 - Lista en vivo con Supabase Realtime.
 - Fotos con la cámara subidas al bucket `avatars` (foto de perfil y foto por tarea).
+
+## Challenge 09 — Adivina el GIF
+
+Juego en **Ionic + React** sobre la **API de búsqueda de GIPHY**, con **Axios** (instancia, interceptores y cancelación con `AbortController`).
+
+- **Jugar**: la app busca una palabra secreta en GIPHY, muestra el GIF y tienes 3 intentos para escribirla.
+  - Las respuestas aceptan tildes, sinónimos y errores de tipeo (Levenshtein).
+  - Pistas de GIF o de letra, racha, 6 categorías y récord guardado.
+- **Explorar**: buscador de GIFs con debounce, tendencias, filtro de clasificación y scroll infinito.
+- **Favoritos** guardados en el dispositivo. API key en `.env`.
+
+## Challenge 10 — Mapas + sensores
+
+App de tracking con **Leaflet + Capacitor** que combina 8 sensores y APIs. En la diapositiva de la Clase 10 aparece como "Challenge 08".
+
+- Mapa en vivo con GPS, dirección actual con **OpenCage** (solo con conexión o solo con wifi) y lugares cercanos con OpenStreetMap.
+- **Pausa y reanudación automáticas** según el acelerómetro; vibra al iniciar.
+- Recorridos guardados en un **archivo JSON por día** (`@capacitor/filesystem`) y página de historial por día.
+- **Foto con la ubicación como marca de agua** (coordenadas, dirección y fecha).
+- Se detiene sola con batería baja. Notificaciones inteligentes: mucho tiempo quieto, sin conexión y movimiento rápido.
 
 ## Parcial 1 — MediClinic
 
