@@ -17,7 +17,7 @@
 
 ---
 
-Repositorio del curso **Desarrollo de Software para Plataformas Móviles (DSPM)**. Aquí están los challenges y parciales del semestre, construidos con React, Ionic, Capacitor, backends en la nube (Firebase y Supabase) y APIs externas (GIPHY, OpenCage, OpenStreetMap).
+Repositorio del curso **Desarrollo de Software para Plataformas Móviles (DSPM)**. Aquí están los challenges y parciales del semestre, construidos con React, Ionic, Capacitor, backends en la nube (Firebase y Supabase) y APIs externas (GIPHY, OpenCage, OpenStreetMap, Open-Meteo).
 
 ## Contenido
 
@@ -35,6 +35,7 @@ Repositorio del curso **Desarrollo de Software para Plataformas Móviles (DSPM)*
 | [`challenge-10`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/challenge-10) | [Challenge 10 — Mapas + sensores](#challenge-10--mapas--sensores) | Leaflet + Capacitor + OpenCage |
 | [`parcial-1-carlos-orozco`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/parcial-1-carlos-orozco) | [Parcial 1 — MediClinic](#parcial-1--mediclinic) | PWA React + Ionic React |
 | [`parcial-2-carlos-orozco`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/parcial-2-carlos-orozco) | [Parcial 2 — Misiones](#parcial-2--misiones) | Ionic + Capacitor + Firebase |
+| [`parcial-3-carlos-orozco`](https://github.com/ShadowBlack33/DSPM-CarlosOrozco-/tree/parcial-3-carlos-orozco) | [Parcial 3 — GLADYS](#parcial-3--gladys) | Ionic + Capacitor + Supabase + Leaflet + Open-Meteo |
 
 ## Tecnologías
 
@@ -167,4 +168,17 @@ App en **Ionic + React + Capacitor + Firebase** donde usuarios reales completan 
 - Progreso guardado en Firestore y en `localStorage` (funciona sin internet).
 - Notificaciones locales ("Has completado una misión", "Te falta 1 misión para completar").
 - Ranking top 5 en vivo con usuarios reales.
+- Probado en el navegador y en iPhone (Safari) por túnel de Cloudflare.
+
+## Parcial 3 — GLADYS
+
+**G**uardianes **L**ocales de **Á**reas **D**añadas **Y** **S**enderos: app en **Ionic + React + Capacitor + Supabase** para reportar puntos del campus que necesitan atención (sendero bloqueado, zona inundada, luminaria dañada).
+
+- Login y registro con Supabase Auth; la sesión se mantiene al reabrir la app.
+- Mapa con Leaflet: un marcador por reporte, **Ubicarme** con círculo de precisión del GPS y reportes del mismo punto agrupados en una burbuja que se despliega en abanico.
+- Reporte en 3 pasos: ubicación + clima del punto, **acelerómetro** 3 s con x, y, z en vivo, y categoría + descripción.
+- **Open-Meteo**: temperatura, humedad (`/v1/forecast`) y elevación (`/v1/elevation`) de las coordenadas del dispositivo.
+- Tabla `reportes` en Supabase con RLS y **tiempo real**: lo que se crea, edita o elimina aparece en todos los dispositivos sin recargar.
+- Pestañas Mapa · Reportes (buscador, filtros, cercanos a mí) · Perfil (estadísticas, editar nombre); editar y eliminar los propios reportes.
+- Errores con **Reintentar** (permiso de ubicación, clima, guardado) y confirmación animada al enviar.
 - Probado en el navegador y en iPhone (Safari) por túnel de Cloudflare.
