@@ -63,8 +63,8 @@ export default function PanelReporte(p: Props) {
       <IonContent className="sheet">
         <div className="sheet__top">
           <div>
-            <span className="eyebrow">Nuevo reporte</span>
-            <h2>¿Qué encontraste?</h2>
+            <span className="eyebrow">Reporte en 3 pasos</span>
+            <h2>Marca un punto del campus</h2>
           </div>
           <button type="button" className="icon-btn icon-btn--claro" onClick={p.onCerrar} aria-label="Cerrar">
             <IonIcon icon={closeOutline} />
@@ -189,10 +189,10 @@ export default function PanelReporte(p: Props) {
           </div>
         )}
         <p className="faltan">
-          {p.faltantes.length ? <>Falta: {p.faltantes.join(' · ')}</> : 'Todo listo para guardar'}
+          {p.faltantes.length ? <>Pendiente: {p.faltantes.join(' · ')}</> : 'Todo listo para enviar'}
         </p>
         <button type="button" className="btn btn--lima btn--grande" disabled={p.faltantes.length > 0 || p.guardando} onClick={p.onGuardar}>
-          {p.guardando ? <IonSpinner name="dots" /> : <><IonIcon icon={sendOutline} /> Guardar reporte</>}
+          {p.guardando ? <IonSpinner name="dots" /> : <><IonIcon icon={sendOutline} /> Enviar reporte</>}
         </button>
       </IonFooter>
     </>

@@ -603,6 +603,51 @@ ion-alert.alerta-gladys { --max-width: 320px; }
 .dedicatoria__memoria ion-icon { color: #e0607e; font-size: 13px; }
 .pad { padding: 40px 0; height: auto; }
 
+/* validación de la comunidad */
+.comunidad { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.comunidad__estado { margin: 0 0 10px; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.comunidad__estado small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.comunidad--resuelto { background: #e4f6ec; border-color: #bfe6cf; }
+.comunidad--resuelto .comunidad__estado { color: #136c3e; }
+.comunidad__votos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.comunidad__votos button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: 600 14px var(--font); transition: all .15s;
+}
+.comunidad__votos b { font: 600 12px var(--mono); background: rgba(13,27,30,.08); padding: 2px 7px; border-radius: 99px; }
+.comunidad__votos button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.comunidad__votos button.ok.on { background: var(--ok); border-color: var(--ok); }
+.comunidad__votos button.on b { background: rgba(255,255,255,.2); }
+.resuelto { font: 600 10.5px var(--mono); font-style: normal; background: #e4f6ec; color: #136c3e; padding: 2px 7px; border-radius: 99px; }
+.tarjeta-r--resuelto { opacity: .72; }
+.tarjeta-r--resuelto .tarjeta-r__desc { text-decoration: line-through; text-decoration-color: rgba(13,27,30,.35); }
+.pin--resuelto { opacity: .5; filter: grayscale(.6); }
+
+/* diseño propio del mapa: pastilla de clima, FAB "Reportar", Ubicarme con texto */
+.pastilla { display: flex; justify-content: center; margin-top: 8px; }
+.pastilla__txt {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; border: 0;
+  background: var(--lime); color: var(--ink); border-radius: 999px; padding: 7px 14px; box-shadow: var(--shadow);
+  font: 600 13px var(--mono); animation: bajar .3s ease-out;
+}
+.pastilla__txt b { font-size: 14px; }
+.pastilla__txt i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); opacity: .45; }
+.pastilla__txt small { opacity: .65; }
+.pastilla__err { background: var(--danger-soft); color: #a1262b; font-family: var(--font); }
+.hud-bottom { align-items: center !important; }
+.hud-bottom > .fab { width: auto !important; }
+.fab {
+  display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 8px 22px 8px 8px;
+  background: var(--ink); color: #fff; font: 700 16px var(--font); box-shadow: 0 14px 30px -10px rgba(13,27,30,.7);
+  transition: transform .15s;
+}
+.fab:active { transform: scale(.96); }
+.fab__mas { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 26px; }
+.controles { bottom: 84px !important; justify-items: end; }
+.controles__zoom { width: 44px; }
+.controles__yo { width: auto !important; padding: 0 14px; gap: 6px; display: inline-flex !important; align-items: center; font: 700 14px var(--font) !important; border-radius: 999px !important; justify-self: end; }
+.controles__yo ion-icon { font-size: 19px; }
+
 /* toasts */
 ion-toast { --border-radius: 14px; --max-width: 520px; font-weight: 600; }
 ion-toast.toast-ok { --background: var(--ink); --color: var(--lime); }

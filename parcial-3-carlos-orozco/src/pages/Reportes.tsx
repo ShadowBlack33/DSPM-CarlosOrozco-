@@ -43,7 +43,7 @@ export default function Reportes() {
 
         <header className="pagina__head">
           <span className={`vivo vivo--${c.vivo} vivo--oscuro`}><i />{c.vivo === 'en-vivo' ? 'En vivo' : 'Sin tiempo real'}</span>
-          <h1>Reportes</h1>
+          <h1>Actividad</h1>
           <p>{c.reportes.length} en total · {c.reportes.filter(enUAO).length} en la UAO · se actualizan solos</p>
         </header>
 
@@ -91,13 +91,14 @@ export default function Reportes() {
             const d = pos ? distancia(pos, { lat: r.latitud, lng: r.longitud }) : null;
             return (
               <li key={r.id} style={{ ['--i' as string]: Math.min(i, 12) }}>
-                <button type="button" className={`tarjeta-r tarjeta-r--${info.clase}`} onClick={() => c.abrirDetalle(r, [r], true)}>
+                <button type="button" className={`tarjeta-r tarjeta-r--${info.clase} ${c.estadoDe(r.id).resuelto ? 'tarjeta-r--resuelto' : ''}`} onClick={() => c.abrirDetalle(r, [r], true)}>
                   <span className="tarjeta-r__ico"><IonIcon icon={info.icono} /></span>
                   <span className="tarjeta-r__txt">
                     <span className="tarjeta-r__top">
                       <b>{r.categoria}</b>
                       {mio && <em>Tú</em>}
                       {r.updated_at && <small>editado</small>}
+                      {c.estadoDe(r.id).resuelto && <i className="resuelto">Resuelto</i>}
                     </span>
                     <span className="tarjeta-r__desc">{r.descripcion}</span>
                     <span className="tarjeta-r__meta">

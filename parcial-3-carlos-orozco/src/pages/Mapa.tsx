@@ -1,8 +1,7 @@
-import { IonContent, IonIcon, IonModal, IonPage, useIonRouter, useIonToast } from '@ionic/react';
-import { addOutline, locateOutline, refreshOutline } from 'ionicons/icons';
+import { IonContent, IonIcon, IonModal, IonPage, useIonRouter, useIonToast, useIonViewDidEnter } from '@ionic/react';
+import { addOutline, refreshOutline } from 'ionicons/icons';
 import { useCallback, useMemo, useState } from 'react';
 import { CATEGORIAS, MIN_DESCRIPCION } from '../categorias';
-import ClimaPunto from '../components/ClimaPunto';
 import ExitoReporte from '../components/ExitoReporte';
 import MapaCampus from '../components/MapaCampus';
 import Marca from '../components/Marca';
@@ -10,7 +9,6 @@ import PanelReporte from '../components/PanelReporte';
 import TabBar from '../components/TabBar';
 import { nombreDe, useAuth } from '../context/AuthContext';
 import { useCampus } from '../context/CampusContext';
-import { coord } from '../format';
 import { useAcelerometro } from '../hooks/useAcelerometro';
 import { mensajeError } from '../services/reportes';
 import type { Categoria, Reporte } from '../types';
@@ -24,6 +22,9 @@ export default function Mapa() {
   const accel = useAcelerometro();
   const [toast, cerrarToast] = useIonToast();
   const router = useIonRouter();
+
+  // Al volver a esta pestaña Leaflet recalcula su tamaño (evita el mapa en blanco)
+  useIonViewDidEnter(() => { window.dispatchEvent(new Event('resize')); });
 
   const [filtro, setFiltro] = useState<Filtro>('Todos');
   const [panelAbierto, setPanelAbierto] = useState(false);
@@ -92,6 +93,7 @@ export default function Mapa() {
     if (filtro === 'Míos') return c.reportes.filter((r) => r.user_id === user?.id);
     return c.reportes.filter((r) => r.categoria === filtro);
   }, [c.reportes, filtro, user?.id]);
+  const resueltos = useMemo(() => new Set(c.reportes.filter((r) => c.estadoDe(r.id).resuelto).map((r) => r.id)), [c.reportes, c.estadoDe]);
   const conteo = (f: Filtro) =>
     f === 'Todos' ? c.reportes.length : f === 'Míos' ? c.reportes.filter((r) => r.user_id === user?.id).length : c.reportes.filter((r) => r.categoria === f).length;
 
@@ -104,6 +106,7 @@ export default function Mapa() {
         <div className="vista">
           <MapaCampus
             reportes={visibles}
+            resueltos={resueltos}
             posicion={ubicacion.posicion}
             onUbicar={c.ubicarme}
             ubicando={ubicacion.cargando}
@@ -142,21 +145,19 @@ export default function Mapa() {
             </div>
 
             {(ubicacion.posicion || ubicacion.error) && (
-              <div className="punto">
+              <div className="pastilla">
                 {ubicacion.posicion && (
-                  <>
-                    <div className="punto__head">
-                      <span className="eyebrow"><IonIcon icon={locateOutline} /> Tu punto</span>
-                      <span className="mono">{coord(ubicacion.posicion.lat)}, {coord(ubicacion.posicion.lng)} · ±{ubicacion.posicion.precision} m</span>
-                    </div>
-                    <ClimaPunto {...clima} onReintentar={clima.reintentar} compacto />
-                  </>
+                  clima.cargando ? <span className="pastilla__txt">Consultando clima…</span> :
+                  clima.error ? <button type="button" className="pastilla__txt" onClick={clima.reintentar}>{clima.error} · Reintentar</button> :
+                  <span className="pastilla__txt">
+                    <b>{clima.clima ? `${clima.clima.temperatura.toFixed(1)}°C` : '—'}</b>
+                    <i />{clima.clima ? `${Math.round(clima.clima.humedad)}% hum.` : '—'}
+                    <i />{clima.elevacion != null ? `${Math.round(clima.elevacion)} m s.n.m.` : '—'}
+                    <i /><small>±{ubicacion.posicion.precision} m</small>
+                  </span>
                 )}
                 {ubicacion.error && (
-                  <div className="aviso aviso--error" role="alert">
-                    <span>{ubicacion.error.mensaje}</span>
-                    <button type="button" className="aviso__btn" onClick={c.ubicarme}><IonIcon icon={refreshOutline} /> Reintentar</button>
-                  </div>
+                  <button type="button" className="pastilla__txt pastilla__err" onClick={c.ubicarme}>{ubicacion.error.mensaje} · Reintentar</button>
                 )}
               </div>
             )}
@@ -171,16 +172,10 @@ export default function Mapa() {
 
           {/* HUD inferior */}
           <div className="hud-bottom">
-            <div className="dock">
-              <button type="button" className="dock__btn" onClick={c.ubicarme} disabled={ubicacion.cargando}>
-                <IonIcon icon={locateOutline} />
-                <span>Ubicarme</span>
-              </button>
-              <button type="button" className="dock__btn dock__btn--main" onClick={() => { setErrorGuardar(null); setPanelAbierto(true); }}>
-                <IonIcon icon={addOutline} />
-                <span>Nuevo reporte</span>
-              </button>
-            </div>
+            <button type="button" className="fab" onClick={() => { setErrorGuardar(null); setPanelAbierto(true); }}>
+              <span className="fab__mas"><IonIcon icon={addOutline} /></span>
+              <span>Reportar</span>
+            </button>
           </div>
 
           <ExitoReporte r={exito} onCerrar={cerrarExito} onVer={(r) => { setExito(null); c.abrirDetalle(r, [r], false); }} />

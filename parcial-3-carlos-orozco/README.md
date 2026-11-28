@@ -23,13 +23,14 @@ App móvil en Ionic + React para reportar puntos del campus que necesitan atenci
 
 ## Pestañas
 
-| Mapa | Reportes | Perfil |
+| Explorar | Actividad | Mi cuenta |
 |---|---|---|
 | Mapa a pantalla completa, filtros (Todos · Míos · categorías), clima de tu punto, zoom, centrar en mí, círculo de precisión del GPS e indicador **En vivo** | Lista con buscador (ignora tildes), filtros, orden por **recientes** o **cercanos a mí** (distancia Haversine), deslizar para recargar | Tus estadísticas (reportes, aporte al campus, barras por categoría), tus últimos reportes, editar tu nombre y cerrar sesión |
 
 ## Como una app real
 
 - **Tiempo real** (Supabase Realtime, `postgres_changes`): lo que se crea, edita o elimina en un celular aparece en los demás sin recargar. Si otra persona reporta, sale un aviso con botón **Ver**. Al volver a la app se resincroniza.
+- **Validación de la comunidad**: cualquiera vota “Sigue ahí” o “Ya se arregló”; con 3 confirmaciones (o la del autor) el reporte pasa a **Resuelto** y se atenúa en el mapa (`hooks/useVotos.ts`, `supabase/migracion-03-validacion-comunidad.sql`).
 - **Confirmación** grande y animada al enviar un reporte (con "Ver detalle").
 - **Editar y eliminar** tus propios reportes desde el detalle (categoría y descripción; las mediciones no se editan). Eliminar pide confirmación. Las políticas RLS impiden tocar reportes ajenos.
 - Si alguien elimina el reporte que estás viendo, el detalle se cierra con aviso; si lo edita, se actualiza solo y muestra **Editado**.
@@ -86,7 +87,7 @@ Políticas RLS: cualquier usuario con sesión **lee** todos los reportes del cam
 
 ## Configurar Supabase
 
-1. [Supabase](https://supabase.com/dashboard) → tu proyecto → **SQL Editor** → pega `supabase/schema.sql` → **Run** (incluye editar, eliminar y tiempo real). Si ya habías creado la tabla antes, corre solo `supabase/migracion-02-editar-eliminar-realtime.sql`.
+1. [Supabase](https://supabase.com/dashboard) → tu proyecto → **SQL Editor** → pega `supabase/schema.sql` → **Run** (incluye editar, eliminar y tiempo real). Luego corre `supabase/migracion-03-validacion-comunidad.sql` (votos). Si ya habías creado la tabla antes, corre las migraciones 02 y 03.
 2. **Authentication → Sign In / Providers → Email**: activado. Para pruebas rápidas puedes desactivar *Confirm email* (si lo dejas activo, al registrarte la app te pide confirmar el correo antes de entrar).
 3. **Project Settings → API**: copia la URL y la *publishable key* a `.env` (plantilla en `.env.example`).
 

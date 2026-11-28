@@ -19,6 +19,8 @@ import { CATEGORIAS, MAX_DESCRIPCION, MIN_DESCRIPCION, infoCategoria } from '../
 import { coord, fecha, grados, hace, metros, num, pct } from '../format';
 import { mensajeError } from '../services/reportes';
 import type { CambiosReporte, Categoria, Reporte } from '../types';
+import type { EstadoComunidad, Voto } from '../hooks/useVotos';
+import { VOTOS_PARA_RESOLVER } from '../hooks/useVotos';
 
 interface Props {
   r: Reporte;
@@ -33,6 +35,8 @@ interface Props {
   onVerEnMapa: (r: Reporte) => void;
   onEditar: (id: number, cambios: CambiosReporte) => Promise<Reporte>;
   onEliminar: (id: number) => Promise<void>;
+  comunidad: EstadoComunidad;
+  onVotar: (voto: Voto) => void;
 }
 
 export default function DetalleReporte(p: Props) {
@@ -196,6 +200,22 @@ export default function DetalleReporte(p: Props) {
                   <strong className="xyz">
                     <em>x</em>{num(r.accel_x)} <em>y</em>{num(r.accel_y)} <em>z</em>{num(r.accel_z)}
                   </strong>
+                </div>
+              </div>
+
+              <div className={`comunidad ${p.comunidad.resuelto ? 'comunidad--resuelto' : ''}`}>
+                {p.comunidad.resuelto ? (
+                  <p className="comunidad__estado"><IonIcon icon={checkmarkOutline} /> Resuelto según la comunidad</p>
+                ) : (
+                  <p className="comunidad__estado">¿Sigue ahí? <small>Con {VOTOS_PARA_RESOLVER} “ya se arregló” {esMio ? '(o tu confirmación)' : '(o la del autor)'} pasa a resuelto</small></p>
+                )}
+                <div className="comunidad__votos">
+                  <button type="button" className={p.comunidad.miVoto === 'sigue' ? 'on' : ''} onClick={() => p.onVotar('sigue')}>
+                    Sigue ahí <b>{p.comunidad.sigue}</b>
+                  </button>
+                  <button type="button" className={`ok ${p.comunidad.miVoto === 'arreglado' ? 'on' : ''}`} onClick={() => p.onVotar('arreglado')}>
+                    <IonIcon icon={checkmarkOutline} /> Ya se arregló <b>{p.comunidad.arreglado}</b>
+                  </button>
                 </div>
               </div>
 

@@ -47,6 +47,8 @@ export default function DetalleGlobal() {
           onCerrar={c.cerrarDetalle}
           onVerEnMapa={c.verEnMapa}
           onEditar={c.editar}
+          comunidad={c.estadoDe(r.id)}
+          onVotar={(v) => c.votar(r.id, v).catch(() => toast({ message: 'No se pudo registrar tu voto', color: 'danger', duration: 3000, position: 'top' }))}
           onEliminar={async (id) => {
             borrandoYo.current = true;
             try {

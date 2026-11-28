@@ -1,12 +1,12 @@
 import { IonIcon, useIonRouter } from '@ionic/react';
-import { listOutline, mapOutline, personCircleOutline } from 'ionicons/icons';
+import { compassOutline, personCircleOutline, pulseOutline } from 'ionicons/icons';
 import { useLocation } from 'react-router-dom';
 import { useCampus } from '../context/CampusContext';
 
 const TABS = [
-  { path: '/mapa', label: 'Mapa', icon: mapOutline },
-  { path: '/reportes', label: 'Reportes', icon: listOutline },
-  { path: '/perfil', label: 'Perfil', icon: personCircleOutline },
+  { path: '/mapa', label: 'Explorar', icon: compassOutline },
+  { path: '/reportes', label: 'Actividad', icon: pulseOutline },
+  { path: '/perfil', label: 'Mi cuenta', icon: personCircleOutline },
 ];
 
 /** Barra inferior propia: cambia de pestaña sin animación y sin apilar historial */

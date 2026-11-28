@@ -22,7 +22,14 @@ export interface Foco {
 function AjustarTamano() {
   const map = useMap();
   useEffect(() => {
-    const obs = new ResizeObserver(() => map.invalidateSize());
+    // Si el mapa se crea con la página oculta (cambio de pestaña) queda en 0×0:
+    // al tomar tamaño se recalcula y se fuerzan los tiles.
+    const obs = new ResizeObserver(() => {
+      const el = map.getContainer();
+      if (!el.clientWidth || !el.clientHeight) return;
+      map.invalidateSize({ pan: false });
+      map.eachLayer((l) => (l as L.TileLayer).redraw?.());
+    });
     obs.observe(map.getContainer());
     const t = setTimeout(() => map.invalidateSize(), 400);
     return () => {
@@ -101,14 +108,14 @@ function htmlPin(r: Reporte, extra = '') {
 }
 
 const cacheIconos = new Map<string, L.DivIcon>();
-function iconoReporte(r: Reporte, seleccionado: boolean, nuevo: boolean) {
+function iconoReporte(r: Reporte, seleccionado: boolean, nuevo: boolean, resuelto = false) {
   const clase = infoCategoria(r.categoria).clase;
-  const clave = `${clase}-${seleccionado}-${nuevo}`;
+  const clave = `${clase}-${seleccionado}-${nuevo}-${resuelto}`;
   let icono = cacheIconos.get(clave);
   if (!icono) {
     icono = L.divIcon({
       className: '',
-      html: htmlPin(r, `${seleccionado ? 'pin--sel' : ''} ${nuevo ? 'pin--nuevo' : ''}`),
+      html: htmlPin(r, `${seleccionado ? 'pin--sel' : ''} ${nuevo ? 'pin--nuevo' : ''} ${resuelto ? 'pin--resuelto' : ''}`),
       iconSize: [40, 48],
       iconAnchor: [20, 46],
     });
@@ -172,13 +179,14 @@ function iconoDesplegado(r: Reporte, p: { x: number; y: number }, i: number, sel
 
 interface CapaProps {
   reportes: Reporte[];
+  resueltos: Set<number>;
   posicion: Punto | null;
   seleccionadoId?: number | null;
   nuevoId?: number | null;
   onSeleccionar: (r: Reporte, grupo: Reporte[]) => void;
 }
 
-function CapaReportes({ reportes, posicion, seleccionadoId, nuevoId, onSeleccionar }: CapaProps) {
+function CapaReportes({ reportes, resueltos, posicion, seleccionadoId, nuevoId, onSeleccionar }: CapaProps) {
   const map = useMap();
   const [zoom, setZoom] = useState(map.getZoom());
   const [abierto, setAbierto] = useState<string | null>(null);
@@ -228,7 +236,7 @@ function CapaReportes({ reportes, posicion, seleccionadoId, nuevoId, onSeleccion
             <Marker
               key={r.id}
               position={[r.latitud, r.longitud]}
-              icon={iconoReporte(r, r.id === seleccionadoId, r.id === nuevoId)}
+              icon={iconoReporte(r, r.id === seleccionadoId, r.id === nuevoId, resueltos.has(r.id))}
               zIndexOffset={r.id === seleccionadoId ? 1000 : 0}
               eventHandlers={{ click: () => onSeleccionar(r, [r]) }}
               title={`${r.categoria}: ${r.descripcion}`}
@@ -362,8 +370,9 @@ function Controles({ onUbicar, ubicando }: { onUbicar: () => void; ubicando: boo
         <span />
         <button type="button" onClick={() => map.zoomOut()} aria-label="Alejar"><IonIcon icon={removeOutline} /></button>
       </div>
-      <button type="button" className="controles__yo" onClick={onUbicar} disabled={ubicando} aria-label="Centrar en mi ubicación">
+      <button type="button" className="controles__yo" onClick={onUbicar} disabled={ubicando}>
         {ubicando ? <IonSpinner name="crescent" /> : <IonIcon icon={locateOutline} />}
+        <span>Ubicarme</span>
       </button>
     </div>
   );
@@ -371,6 +380,7 @@ function Controles({ onUbicar, ubicando }: { onUbicar: () => void; ubicando: boo
 
 interface Props {
   reportes: Reporte[];
+  resueltos: Set<number>;
   posicion: Punto | null;
   onUbicar: () => void;
   ubicando: boolean;
@@ -380,7 +390,7 @@ interface Props {
   onSeleccionar: (r: Reporte, grupo: Reporte[]) => void;
 }
 
-export default function MapaCampus({ reportes, posicion, onUbicar, ubicando, foco, seleccionadoId, nuevoId, onSeleccionar }: Props) {
+export default function MapaCampus({ reportes, resueltos, posicion, onUbicar, ubicando, foco, seleccionadoId, nuevoId, onSeleccionar }: Props) {
   return (
     <MapContainer center={CENTRO_CAMPUS} zoom={17} zoomControl={false} className="mapa">
       <TileLayer
@@ -401,7 +411,7 @@ export default function MapaCampus({ reportes, posicion, onUbicar, ubicando, foc
           interactive={false}
         />
       )}
-      <CapaReportes reportes={reportes} posicion={posicion} seleccionadoId={seleccionadoId} nuevoId={nuevoId} onSeleccionar={onSeleccionar} />
+      <CapaReportes reportes={reportes} resueltos={resueltos} posicion={posicion} seleccionadoId={seleccionadoId} nuevoId={nuevoId} onSeleccionar={onSeleccionar} />
     </MapContainer>
   );
 }

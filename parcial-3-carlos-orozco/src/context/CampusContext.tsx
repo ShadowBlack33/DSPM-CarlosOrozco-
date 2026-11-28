@@ -4,6 +4,7 @@ import type { Foco } from '../components/MapaCampus';
 import { useClima } from '../hooks/useClima';
 import { useReportes } from '../hooks/useReportes';
 import { useUbicacion } from '../hooks/useUbicacion';
+import { useVotos } from '../hooks/useVotos';
 import type { Reporte } from '../types';
 import { useAuth } from './AuthContext';
 
@@ -34,6 +35,7 @@ function useCampusValor() {
       }),
   });
   const ubicacion = useUbicacion();
+  const votosApi = useVotos(user?.id ?? null, reportesApi.reportes);
   const clima = useClima();
 
   /** Ubicarme: GPS → centrar mapa → consultar clima y elevación de ESE punto */
@@ -81,6 +83,7 @@ function useCampusValor() {
 
   return {
     ...reportesApi,
+    ...votosApi,
     ubicacion,
     clima,
     ubicarme,
