@@ -17,6 +17,8 @@
 
 ---
 
+**🔗 Demo en vivo:** https://gladys-campus.vercel.app
+
 App móvil en Ionic + React para reportar puntos del campus que necesitan atención (un sendero bloqueado, una zona inundada, una luminaria dañada). Cada reporte guarda la **ubicación del dispositivo**, una **lectura del acelerómetro** y el **clima del punto** (Open-Meteo), y queda en **Supabase** para verlo luego en el mapa.
 
 ## Pestañas
