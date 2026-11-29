@@ -30,7 +30,7 @@ App móvil en Ionic + React para reportar puntos del campus que necesitan atenci
 ## Como una app real
 
 - **Tiempo real** (Supabase Realtime, `postgres_changes`): lo que se crea, edita o elimina en un celular aparece en los demás sin recargar. Si otra persona reporta, sale un aviso con botón **Ver**. Al volver a la app se resincroniza.
-- **Validación de la comunidad**: cualquiera vota “Sigue ahí” o “Ya se arregló”; con 3 confirmaciones (o la del autor) el reporte pasa a **Resuelto** y se atenúa en el mapa (`hooks/useVotos.ts`, `supabase/migracion-03-validacion-comunidad.sql`).
+- **Validación de la comunidad**: cualquiera vota “Sigue ahí” o “Ya se arregló”; con 3 confirmaciones (o la del autor) el reporte pasa a **Resuelto** y se atenúa en el mapa (`hooks/useVotos.ts`, `supabase/gladys.sql`).
 - **Confirmación** grande y animada al enviar un reporte (con "Ver detalle").
 - **Editar y eliminar** tus propios reportes desde el detalle (categoría y descripción; las mediciones no se editan). Eliminar pide confirmación. Las políticas RLS impiden tocar reportes ajenos.
 - Si alguien elimina el reporte que estás viendo, el detalle se cierra con aviso; si lo edita, se actualiza solo y muestra **Editado**.
@@ -63,13 +63,13 @@ App móvil en Ionic + React para reportar puntos del campus que necesitan atenci
 | Open-Meteo: temperatura °C y humedad % con las coordenadas del dispositivo | `services/openMeteo.ts` → `current.temperature_2m` y `current.relative_humidity_2m` |
 | Open-Meteo `/v1/elevation` mostrada en el detalle | `obtenerElevacion()` en `services/openMeteo.ts`; se guarda en `elevacion_m` y se muestra en el detalle |
 | Re-consultar el clima al volver a tocar Ubicarme | `ubicarme()` en `pages/Mapa.tsx` llama `clima.consultar()` cada vez (`hooks/useClima.ts` cancela la consulta anterior con `AbortController`) |
-| Tabla `reportes` con todos los campos | `supabase/schema.sql` (con RLS) |
+| Tabla `reportes` con todos los campos | `supabase/gladys.sql` (con RLS) |
 | Guardar SOLO con datos completos | `faltantes` en `pages/Mapa.tsx` deshabilita el botón y `guardarReporte()` vuelve a validar. La BD también valida (`not null`, `check`) |
 | Confirmación + marcador tras guardar , marcador nuevo animado y el mapa vuela hasta él |
 | Reportes persisten al reabrir la app | Sesión en `localStorage` (supabase-js) + recarga desde Supabase al entrar al mapa |
 | Mensaje y reintentar: permiso de ubicación negado, clima o guardado fallido | Avisos con botón **Reintentar** en el panel y en el mapa + toasts con **Reintentar** (también si falla la carga de reportes) |
 | Varios reportes en el mismo punto | `agrupar()` y `GrupoMarcadores` en `components/MapaCampus.tsx` (agrupación por distancia en pantalla + abanico animado) y navegación en `DetalleReporte.tsx` |
-| Tiempo real, editar y eliminar | `hooks/useReportes.ts` (canal Realtime), `services/reportes.ts`, `components/DetalleReporte.tsx`, `supabase/migracion-02-…sql` |
+| Tiempo real, editar y eliminar | `hooks/useReportes.ts` (canal Realtime), `services/reportes.ts`, `components/DetalleReporte.tsx`, `supabase/gladys.sql` |
 | UI diferente a la de Ionic por defecto | `theme/app.css`: tipografía Instrument Sans + Geist Mono, paleta propia (tinta, papel, lima), HUD flotante, pines por categoría, hojas inferiores, pasos con progreso |
 
 ### Tabla `reportes`
@@ -87,7 +87,7 @@ Políticas RLS: cualquier usuario con sesión **lee** todos los reportes del cam
 
 ## Configurar Supabase
 
-1. [Supabase](https://supabase.com/dashboard) → tu proyecto → **SQL Editor** → pega `supabase/schema.sql` → **Run** (incluye editar, eliminar y tiempo real). Luego corre `supabase/migracion-03-validacion-comunidad.sql` (votos). Si ya habías creado la tabla antes, corre las migraciones 02 y 03.
+1. [Supabase](https://supabase.com/dashboard) → tu proyecto → **SQL Editor** → pega `supabase/gladys.sql` → **Run** (crea todo: tabla `reportes`, políticas RLS, editar/eliminar, tiempo real y votos; se puede correr más de una vez).
 2. **Authentication → Sign In / Providers → Email**: activado. Para pruebas rápidas puedes desactivar *Confirm email* (si lo dejas activo, al registrarte la app te pide confirmar el correo antes de entrar).
 3. **Project Settings → API**: copia la URL y la *publishable key* a `.env` (plantilla en `.env.example`).
 
@@ -122,7 +122,7 @@ Los permisos de ubicación e internet están en `android/app/src/main/AndroidMan
 ## Estructura
 
 ```text
-supabase/schema.sql           → tabla reportes + políticas RLS
+supabase/gladys.sql           → tabla reportes + políticas RLS
 src/
 ├── categorias.ts             → lista predefinida (Obstáculo, Infraestructura, Otro)
 ├── lib/supabase.ts           → cliente de Supabase (sesión persistente)

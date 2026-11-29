@@ -45,7 +45,11 @@ function VolarA({ foco }: { foco: Foco | null }) {
   const map = useMap();
   useEffect(() => {
     if (!foco) return;
-    map.flyTo([foco.lat, foco.lng], foco.zoom ?? Math.max(map.getZoom(), 17), { duration: 0.8 });
+    const z = foco.zoom ?? Math.max(map.getZoom() || 17, 17);
+    const el = map.getContainer();
+    // Con la página oculta (cambio de pestaña) el mapa mide 0×0 y flyTo da NaN: ahí se centra sin animación
+    if (!el.clientWidth || !el.clientHeight) map.setView([foco.lat, foco.lng], z, { animate: false });
+    else map.flyTo([foco.lat, foco.lng], z, { duration: 0.8 });
   }, [foco?.k]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
@@ -392,7 +396,7 @@ interface Props {
 
 export default function MapaCampus({ reportes, resueltos, posicion, onUbicar, ubicando, foco, seleccionadoId, nuevoId, onSeleccionar }: Props) {
   return (
-    <MapContainer center={CENTRO_CAMPUS} zoom={17} zoomControl={false} className="mapa">
+    <MapContainer center={foco ? [foco.lat, foco.lng] : CENTRO_CAMPUS} zoom={foco?.zoom ?? 17} zoomControl={false} className="mapa">
       <TileLayer
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

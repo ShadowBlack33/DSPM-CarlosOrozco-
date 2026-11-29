@@ -40,7 +40,7 @@ export function mensajeError(e: unknown): string {
   const code = String((e as { code?: string })?.code ?? '');
   if (/failed to fetch|network|load failed/i.test(msg)) return 'Sin conexión con Supabase. Revisa tu internet.';
   if (code === '42P01' || /relation .* does not exist|could not find the table/i.test(msg))
-    return 'La tabla "reportes" no existe. Ejecuta supabase/schema.sql en Supabase.';
+    return 'La tabla "reportes" no existe. Ejecuta supabase/gladys.sql en Supabase.';
   if (code === '42501' || /row-level security/i.test(msg)) return 'Supabase rechazó la operación (permisos RLS).';
   if (code === '23514') return 'Algún dato no es válido (revisa la descripción).';
   if (code === 'PGRST116') return 'El reporte ya no existe o no tienes permiso para cambiarlo.';

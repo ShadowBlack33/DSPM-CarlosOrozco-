@@ -1,4 +1,5 @@
--- Parcial 3 · Ronda — tabla de reportes del campus
+-- GLADYS · Guardianes Locales de Áreas Dañadas Y Senderos
+-- Base de datos completa: reportes, editar/eliminar, tiempo real y votos de la comunidad
 -- Supabase → SQL Editor → New query → pegar todo y "Run".
 
 create table if not exists public.reportes (
@@ -41,7 +42,7 @@ create policy "reportes: crear los propios"
   to authenticated
   with check (auth.uid() = user_id);
 
--- ───── Editar, eliminar y tiempo real (igual a migracion-02) ─────
+-- ───── Editar, eliminar y tiempo real  ─────
 -- Marca de edición
 alter table public.reportes add column if not exists updated_at timestamptz;
 
@@ -70,5 +71,33 @@ begin
     where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'reportes'
   ) then
     alter publication supabase_realtime add table public.reportes;
+  end if;
+end $$;
+
+-- ───── Validación de la comunidad (votos) ─────
+create table if not exists public.votos (
+  reporte_id bigint not null references public.reportes (id) on delete cascade,
+  user_id    uuid   not null default auth.uid() references auth.users (id) on delete cascade,
+  voto       text   not null check (voto in ('sigue', 'arreglado')),
+  created_at timestamptz not null default now(),
+  primary key (reporte_id, user_id)
+);
+alter table public.votos replica identity full;
+alter table public.votos enable row level security;
+grant select, insert, update, delete on public.votos to authenticated;
+
+drop policy if exists "votos: leer" on public.votos;
+create policy "votos: leer" on public.votos for select to authenticated using (true);
+drop policy if exists "votos: crear el propio" on public.votos;
+create policy "votos: crear el propio" on public.votos for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "votos: cambiar el propio" on public.votos;
+create policy "votos: cambiar el propio" on public.votos for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "votos: borrar el propio" on public.votos;
+create policy "votos: borrar el propio" on public.votos for delete to authenticated using (auth.uid() = user_id);
+
+do $$
+begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'votos') then
+    alter publication supabase_realtime add table public.votos;
   end if;
 end $$;
